@@ -34,9 +34,8 @@ const CSV_URL = `https://docs.google.com/spreadsheets/d/${process.env.GOOGLE_SHE
 
 // --- HELPER: SCORING & NORMALIZATION ---
 function calculateScores(value) {
-  if (!value) return { valid: 0 }; // Ignore empty
+  if (!value) return { valid: 0 };
 
-  // Normalize: Lowercase, remove symbols, trim
   let valStr = String(value)
     .toLowerCase()
     .replace(/[()\[\]↑â†‘]/g, "")
@@ -51,15 +50,14 @@ function calculateScores(value) {
   if (valStr.includes("wait")) {
     return { prep: 0, integ: 0, valid: 1, label: "Wait Data" };
   }
-
-  // 3. DONE
-  if (valStr.includes("done")) {
-    return { prep: 1, integ: 1, valid: 1, label: "Done" };
-  }
-
-  // 4. IN PROGRESS
+  // 3. IN PROGRESS
   if (valStr.includes("in progress")) {
     return { prep: 1, integ: 0, valid: 1, label: "In Progress" };
+  }
+
+  // 4. DONE
+  if (valStr.includes("done")) {
+    return { prep: 1, integ: 1, valid: 1, label: "Done" };
   }
 
   // Default: Ignore unknown text
